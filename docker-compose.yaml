@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - launcher-data:/data
+      - launcher-workspaces:/workspaces
+      - launcher-home:/home/node
+    restart: unless-stopped
+
+volumes:
+  launcher-data:
+  launcher-workspaces:
+  launcher-home:
